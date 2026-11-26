@@ -6,12 +6,11 @@ export default function Experience() {
       period: "Aug 2025 – Present",
       location: "Mumbai, India",
       bullets: [
-        "Built the frontend for a Travel Insurance Conversational AI journey (Next.js 15, React, TypeScript, SSE) — conversational quote, KYC, insured details and payment flows with dynamic UI-schema rendering and resilient stream parsing",
-        "Developed the OPD & Elevate Her healthcare marketplace (Next.js 16, React 19) embedded in a Flutter WebView, covering 10+ service verticals, using Zustand and TanStack Query for state and SignalR for real-time features",
-        "Implemented a typed Flutter ↔ WebView bridge and a custom API/service layer handling JWT auth, token refresh and encrypted payloads across multiple API domains",
-        "Contributed to the Angular Home Insurance purchase flow — reactive forms, RxJS state, premium and add-on integrations against .NET Core REST APIs",
-        "Delivered 7–8 business-driven change requests across insurance products, primarily frontend with 1–2 .NET backend changes",
-        "Worked across the AWS ecosystem (EC2, Secrets Manager) with Docker-based deployments and Jenkins CI/CD, with hands-on exposure to FastAPI and .NET APIs across the frontend-to-API lifecycle",
+        "Built the frontend for a Travel Insurance Conversational AI journey (Next.js, React, TypeScript) — conversational quote, KYC and payment flows",
+        "Contributed to the OPD & Elevate Her healthcare marketplace (Next.js, React) across multiple service verticals",
+        "Contributed to the Angular Home Insurance purchase flow — reactive forms, RxJS state and premium / add-on integrations",
+        "Delivered 7–8 business-driven change requests across insurance products, primarily frontend",
+        "Worked across the frontend-to-API lifecycle, including deployments and CI/CD",
       ],
     },
     {
@@ -22,7 +21,7 @@ export default function Experience() {
       bullets: [
         "Built and shipped a mobile-first Next.js 14 travel-insurance campaign landing journey reached from YouTube/Instagram ads, owning requirement-gathering and the 6-step quote flow",
         "Reduced time-to-quote from ~5 minutes to ~2.5 minutes through frontend and Lighthouse performance optimization",
-        "Deployed on AWS EC2 via Jenkins; implemented GA4/GTM events across key interactions to track progression and drop-offs on an application handling 10K+ daily API requests",
+        "Implemented GA4/GTM events across key interactions to track progression and drop-offs on an application handling 10K+ daily API requests",
       ],
     },
   ];

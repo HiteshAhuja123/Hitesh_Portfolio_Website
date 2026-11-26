@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArchBlock, CaseStudyLayout, StudySection } from "@/components/case-study/CaseStudyLayout";
+import { CaseStudyLayout, StudySection } from "@/components/case-study/CaseStudyLayout";
 
 export const metadata: Metadata = {
   title: "Travel Insurance Campaign Platform",
@@ -37,67 +37,10 @@ export default function IciciLombardCaseStudyPage() {
         <ul className="list-disc space-y-2 pl-5 marker:text-zinc-500">
           <li>Gathered requirements and built the 6-step progressive quote flow end to end</li>
           <li>Focused on frontend performance and Lighthouse — the main objective set for the project</li>
-          <li>Implemented conditional step logic so steps render based on earlier answers, with a progress bar that recalculates</li>
-          <li>Wired the client to the encrypted enterprise API contract (encrypted payloads, JWT with silent refresh)</li>
+          <li>Implemented conditional step logic so steps render based on earlier answers</li>
           <li>Added GA4 / GTM events across key interactions to track progression and drop-offs</li>
           <li>Set up deployment on AWS EC2 through Jenkins</li>
         </ul>
-      </StudySection>
-
-      <StudySection label="Technical Architecture">
-        <ArchBlock
-          lines={[
-            "User lands from ad → Server Component renders shell → UTM params captured",
-            "Client hydrates → API client acquires JWT, starts silent-refresh timer",
-            "User progresses → each step validates → GA4 / GTM events fire on transitions",
-            "Submit → encrypted request body + headers → enterprise API",
-            "On success → redirect to quote comparison",
-          ]}
-        />
-        <p className="mt-6 text-zinc-500 text-sm">
-          <strong>Rendering:</strong> Server Components for SEO-friendly initial HTML, Client Components
-          for the interactive form. CSS Modules instead of a utility framework to keep the client bundle
-          small and mobile load fast.
-        </p>
-      </StudySection>
-
-      <StudySection label="Key Engineering Challenges">
-        <div className="space-y-8">
-          <div>
-            <h4 className="font-semibold text-zinc-900 dark:text-zinc-100">Dynamic step count</h4>
-            <p className="text-zinc-500 mt-2 text-sm">
-              Some steps only render based on earlier answers, so the progress bar could not assume a
-              fixed total.
-            </p>
-            <p className="text-zinc-400 text-sm mt-3 font-medium">
-              Solution: a pure <code>getTotalSteps(formData)</code> function computes the visible step
-              count on every render; the multi-step hook and progress bar derive from it.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="font-semibold text-zinc-900 dark:text-zinc-100">Token expiry mid-form</h4>
-            <p className="text-zinc-500 mt-2 text-sm">
-              Users spending several minutes on the form would hit JWT expiry at submission.
-            </p>
-            <p className="text-zinc-400 text-sm mt-3 font-medium">
-              Solution: the token service stores the expiry timestamp and silently refreshes before any
-              call within the expiry window, so submission never fails on auth.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="font-semibold text-zinc-900 dark:text-zinc-100">Undocumented encryption contract</h4>
-            <p className="text-zinc-500 mt-2 text-sm">
-              The backend required an encrypted request body and a specific header format, with no
-              documentation for a Next.js client.
-            </p>
-            <p className="text-zinc-400 text-sm mt-3 font-medium">
-              Solution: worked from the existing Angular implementation to reproduce the contract behind
-              a single API-client abstraction, so components never touch crypto directly.
-            </p>
-          </div>
-        </div>
       </StudySection>
 
       <StudySection label="Impact">
@@ -117,8 +60,7 @@ export default function IciciLombardCaseStudyPage() {
 
       <StudySection label="Tech Stack">
         <p className="text-sm">
-          Next.js 14 (App Router) · React · TypeScript · CSS Modules · JWT auth · encrypted API
-          integration · GA4 / GTM · AWS EC2 · Jenkins
+          Next.js · React · TypeScript · GA4 / GTM
         </p>
       </StudySection>
 
