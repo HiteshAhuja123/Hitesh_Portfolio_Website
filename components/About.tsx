@@ -20,7 +20,7 @@ export default function About() {
             Full Stack Software Engineer at ICICI Lombard General Insurance, where I build customer-facing insurance products — a conversational AI purchase journey, a healthcare marketplace, and Next.js / Angular purchase flows — from the frontend through to API integration.
           </p>
           <p style={{ color: "var(--text-subtle)", fontSize: "clamp(14px, 2vw, 16px)", lineHeight: 1.8 }}>
-            I work mostly on the frontend and full-stack product layer: Next.js, React, Angular, TypeScript, RxJS, Zustand and TanStack Query, backed by REST APIs in FastAPI and .NET. I care about performance, resilient streaming and real-time UIs, clean API contracts, and systems that hold up in production.
+            I work mostly on the frontend and full-stack product layer: Next.js, React, Angular and TypeScript, backed by REST APIs. I care about performance, clean API contracts, and systems that hold up in production.
           </p>
         </div>
 

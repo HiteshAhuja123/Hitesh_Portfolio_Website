@@ -39,7 +39,6 @@ export default function IciciLombardCaseStudyPage() {
           <li>Focused on frontend performance and Lighthouse — the main objective set for the project</li>
           <li>Implemented conditional step logic so steps render based on earlier answers</li>
           <li>Added GA4 / GTM events across key interactions to track progression and drop-offs</li>
-          <li>Set up deployment on AWS EC2 through Jenkins</li>
         </ul>
       </StudySection>
 
@@ -48,7 +47,7 @@ export default function IciciLombardCaseStudyPage() {
           {[
             ["5 min → 2.5 min", "Time-to-quote"],
             ["10K+", "Daily API requests handled"],
-            ["AWS EC2 · Jenkins", "Deployment pipeline"],
+            ["GA4 / GTM", "Funnel tracking"],
           ].map(([val, label]) => (
             <div key={label} className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-emerald-50 dark:bg-white/[0.03] px-4 py-5 text-center">
               <p className="text-lg font-bold text-emerald-400">{val}</p>
