@@ -1,171 +1,122 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Briefcase, Calendar, GraduationCap, MapPin } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import { EDUCATION, EXPERIENCE_ROLES } from "@/lib/portfolioData";
-import { Reveal, SectionHeader } from "@/components/ui/MotionPrimitives";
+import { EASE_SMOOTH, Reveal } from "@/components/ui/MotionPrimitives";
 
 export default function Experience() {
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 80%", "end 60%"],
-  });
-  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  const toggle = (id: string) => {
+    setExpandedId((prev) => (prev === id ? null : id));
+  };
 
   return (
-      <section id="experience" className="py-16 sm:py-24 lg:py-28">
-        <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
-          <Reveal>
-            <SectionHeader
-              eyebrow="Experience"
-              title="Professional"
-              highlight="timeline."
-              subtitle="Shipping customer-facing financial and healthcare web applications at ICICI Lombard General Insurance in Mumbai."
-            />
+    <section id="experience" className="py-16 sm:py-22">
+      <div className="mx-auto max-w-[960px] border-t border-[var(--border-hairline)] px-5 pt-14 sm:px-8 sm:pt-18">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
+          {/* Left Column */}
+          <Reveal className="md:col-span-4">
+            <h2 className="text-[clamp(1.45rem,2.6vw,1.85rem)] font-semibold leading-[1.2] tracking-[-0.03em] text-[var(--ink-primary)]">
+              Experience
+            </h2>
+            <p className="mt-2.5 text-[14px] leading-[1.6] text-[var(--ink-muted)]">
+              Where I&apos;ve been building production web products.
+            </p>
           </Reveal>
 
-            {/* Interactive Scroll-Linked Timeline */}
-            <div ref={timelineRef} className="relative mt-12 pl-6 sm:pl-10">
-              {/* Background track */}
-              <div
-                aria-hidden="true"
-                className="absolute top-3 bottom-3 left-[7px] w-[2px] rounded-full bg-[var(--border-default)] sm:left-[11px]"
-              />
-              {/* Scroll-linked luminous progress fill */}
-              <motion.div
-                aria-hidden="true"
-                style={{ scaleY: prefersReduced ? 1 : lineScaleY, originY: 0 }}
-                className="absolute top-3 bottom-3 left-[7px] w-[2px] rounded-full bg-gradient-to-b from-[#495EEB] via-[#7185FF] to-[#B8A5FF] sm:left-[11px]"
-              />
+          {/* Right Column — Compact Expandable Rows */}
+          <div className="md:col-span-8">
+            <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
+              {EXPERIENCE_ROLES.map((job, idx) => {
+                const isOpen = expandedId === job.id;
+                return (
+                  <Reveal key={job.id} delay={0.05 * idx}>
+                    <div className="py-5">
+                      <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">
+                              {job.role}
+                            </h3>
+                            {job.current && (
+                              <span className="rounded-full bg-[var(--bg-tint)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent-blue-ink)]">
+                                Current
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-0.5 text-[14px] text-[var(--ink-secondary)]">
+                            {job.company}
+                          </p>
+                        </div>
 
-                    <div className="space-y-6">
-                      {EXPERIENCE_ROLES.map((job, index) => (
-                        <Reveal key={job.period} delay={0.08 * index} className="relative">
-                          {/* Timeline Node */}
-                          <span
-                            aria-hidden="true"
-                            className={`absolute top-8 -left-6 flex h-4 w-4 items-center justify-center rounded-full border-2 bg-white sm:-left-10 sm:h-6 sm:w-6 ${job.current
-                                ? "border-[#495EEB] shadow-[0_0_0_5px_rgba(113,133,255,0.16)]"
-                                : "border-[#B8A5FF]"
-                              }`}
+                        <div className="font-mono text-[12px] text-[var(--ink-muted)] sm:text-right">
+                          {job.period} · {job.location}
+                        </div>
+                      </div>
+
+                      <p className="mt-3 text-[14px] leading-[1.68] text-[var(--ink-muted)]">
+                        {job.summary}
+                      </p>
+
+                      {/* Expandable Responsibility Details */}
+                      <button
+                        type="button"
+                        onClick={() => toggle(job.id)}
+                        aria-expanded={isOpen}
+                        className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--accent-blue-ink)] transition-colors hover:text-[var(--ink-primary)]"
+                      >
+                        <span>{isOpen ? "Hide details" : "More details"}</span>
+                        <ChevronDown
+                          className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.28, ease: EASE_SMOOTH }}
+                            className="overflow-hidden"
                           >
-                            <span
-                              className={`h-1.5 w-1.5 rounded-full sm:h-2 sm:w-2 ${job.current ? "bg-[#495EEB]" : "bg-[#B8A5FF]"
-                                }`}
-                            />
-                          </span>
+                            <ul className="mt-3.5 space-y-2 border-l-2 border-[var(--accent-ice)] pl-4">
+                              {job.bullets.map((bullet) => (
+                                <li
+                                  key={bullet}
+                                  className="text-[13.5px] leading-[1.65] text-[var(--ink-secondary)]"
+                                >
+                                  {bullet}
+                                </li>
+                              ))}
+                            </ul>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
 
-                              {/* Role Card */}
-                              <article className="card-elevated rounded-[30px] p-6 sm:p-8">
-                                <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-start">
-                                  <div className="flex items-start gap-3.5">
-                                    <div
-                                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] ${job.current
-                                          ? "bg-[#EEF4FF] text-[#495EEB]"
-                                          : "bg-[#F2EEFF] text-[#6852D6]"
-                                        }`}
-                                    >
-                                      <Briefcase className="h-5 w-5" />
-                                    </div>
-                                    <div>
-                                      <div className="flex flex-wrap items-center gap-2">
-                                        <h3 className="text-[19px] font-semibold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[21px]">
-                                          {job.role}
-                                        </h3>
-                                        {job.current && (
-                                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF4FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#495EEB]">
-                                            <span className="h-1.5 w-1.5 rounded-full bg-[#FF9B89]" />
-                                            Current
-                                          </span>
-                                        )}
-                                      </div>
-                                      <p className="mt-0.5 text-[14.5px] font-medium text-[var(--ink-secondary)]">
-                                        {job.company}
-                                      </p>
-                                    </div>
-                                  </div>
-
-                                  <div className="flex flex-wrap items-center gap-2 sm:flex-col sm:items-end">
-                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-canvas)] px-3 py-1 font-mono text-[12px] font-medium text-[var(--ink-secondary)]">
-                                      <Calendar className="h-3.5 w-3.5 text-[var(--accent-blue-ink)]" />
-                                      {job.period}
-                                    </span>
-                                    <span className="inline-flex items-center gap-1 text-[12px] text-[var(--ink-muted)]">
-                                      <MapPin className="h-3.5 w-3.5" />
-                                      {job.location}
-                                    </span>
-                                  </div>
-                                </div>
-
-                                <p className="mt-5 text-[14.5px] leading-[1.68] text-[var(--ink-secondary)]">
-                                  {job.summary}
-                                </p>
-
-                                <ul className="mt-4 space-y-2.5">
-                                  {job.bullets.map((bullet) => (
-                                    <li
-                                      key={bullet}
-                                      className="flex items-start gap-3 text-[14px] leading-[1.68] text-[var(--ink-muted)]"
-                                    >
-                                      <span
-                                        className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${job.current ? "bg-[#7185FF]" : "bg-[#B8A5FF]"
-                                          }`}
-                                      />
-                                      <span>{bullet}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-
-                                <div className="mt-6 flex flex-wrap gap-1.5 pt-2">
-                                  {job.tags.map((tag) => (
-                                    <span
-                                      key={tag}
-                                      className="rounded-[10px] bg-[var(--bg-canvas)] px-3 py-1 font-mono text-[11.5px] font-medium text-[var(--ink-secondary)]"
-                                    >
-                                      {tag}
-                                    </span>
-                                  ))}
-                                </div>
-                              </article>
-                            </Reveal>
-            ))}
-                          </div>
-                        </div>
-
-        {/* Education Bento Card */ }
-                        < Reveal delay = { 0.12} className = "mt-8" >
-                        <div className="card-elevated flex flex-col justify-between gap-5 rounded-[28px] bg-gradient-to-r from-white via-white to-[#EEF4FF]/75 p-6 sm:flex-row sm:items-center sm:p-8">
-                          <div className="flex items-start gap-4">
-                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] bg-[#F2EEFF] text-[#6852D6]">
-                              <GraduationCap className="h-5 w-5" />
-                            </div>
-                            <div>
-                              <div className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#6852D6]">
-                                Education
-                              </div>
-                              <h3 className="mt-1 text-[18px] font-semibold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[19px]">
-                                {EDUCATION.degree}
-                              </h3>
-                              <p className="mt-0.5 text-[14px] text-[var(--ink-muted)]">
-                                {EDUCATION.institution}
-                              </p>
-                            </div>
-                          </div>
-
-                          <div className="flex flex-wrap items-center gap-2.5 sm:flex-col sm:items-end">
-                            <span className="rounded-full bg-[#EEF4FF] px-4 py-1.5 font-mono text-[13px] font-bold text-[#495EEB]">
-                              {EDUCATION.score}
-                            </span>
-                            <span className="font-mono text-[12px] text-[var(--ink-muted)]">
-                              {EDUCATION.period}
-                            </span>
-                          </div>
-                        </div>
-                    </Reveal>
-                  </div>
+            {/* Quiet One-Line Education Note */}
+            <Reveal delay={0.1} className="mt-6 flex flex-col justify-between gap-1 text-[13.5px] sm:flex-row sm:items-baseline">
+              <div>
+                <span className="font-medium text-[var(--ink-primary)]">{EDUCATION.degree}</span>
+                <span className="text-[var(--ink-muted)]"> · {EDUCATION.institution}</span>
+              </div>
+              <span className="font-mono text-[12px] text-[var(--ink-muted)]">
+                {EDUCATION.period} · {EDUCATION.score}
+              </span>
+            </Reveal>
+          </div>
+        </div>
+      </div>
     </section>
-              );
+  );
 }

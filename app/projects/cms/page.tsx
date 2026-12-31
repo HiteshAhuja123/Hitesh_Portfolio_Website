@@ -65,7 +65,7 @@ export default function CmsCaseStudyPage() {
           ].map((user) => (
             <div
               key={user}
-              className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-3 text-center text-[13px] font-medium text-[var(--ink-secondary)]"
+              className="rounded-[12px] border border-[var(--border-hairline)] bg-white px-3.5 py-2.5 text-center text-[13px] font-medium text-[var(--ink-secondary)]"
             >
               {user}
             </div>
@@ -109,7 +109,7 @@ export default function CmsCaseStudyPage() {
           ].map(([feature, desc]) => (
             <div
               key={feature}
-              className="rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4.5"
+              className="rounded-[16px] border border-[var(--border-hairline)] bg-white p-4"
             >
               <h3 className="text-[14.5px] font-semibold text-[var(--ink-primary)]">{feature}</h3>
               <p className="mt-1.5 text-[13.5px] leading-[1.65] text-[var(--ink-muted)]">{desc}</p>
@@ -176,7 +176,7 @@ export default function CmsCaseStudyPage() {
             { value: "0 devs", label: "Needed for ongoing content updates", tone: "coral" },
           ]}
         />
-        <div className="mt-5 rounded-[20px] border border-[#DCE8FF] bg-[#EEF4FF]/65 p-5 text-[14px] leading-[1.7] text-[var(--ink-secondary)]">
+        <div className="mt-5 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--bg-tint)]/60 p-4.5 text-[14px] leading-[1.7] text-[var(--ink-secondary)]">
           The most meaningful outcome is that a 30-year-old traditional business now runs its own
           professional storefront and inquiry pipeline without recurring developer dependency.
         </div>

@@ -43,7 +43,7 @@ export default function OpdElevateHerCaseStudyPage() {
             "Collaborated with cross-functional teams on delivery and deployment",
           ]}
         />
-        <div className="mt-5 rounded-[18px] border border-[#DCE8FF] bg-[#EEF4FF]/65 px-4 py-3 text-[13.5px] text-[var(--ink-secondary)]">
+        <div className="mt-5 rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-tint)]/65 px-4 py-3 text-[13.5px] text-[var(--ink-secondary)]">
           Details for this project are intentionally kept high-level due to confidentiality.
         </div>
       </StudySection>

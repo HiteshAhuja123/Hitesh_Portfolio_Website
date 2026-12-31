@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
+import SoftCursor from "@/components/ui/SoftCursor";
+import CommandPalette from "@/components/ui/CommandPalette";
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -19,7 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#F5F4F8",
+  themeColor: "#F7F6FA",
   width: "device-width",
   initialScale: 1,
 };
@@ -69,12 +71,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-full focus:bg-[var(--surface-ink)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-full focus:bg-[var(--ink-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
           >
             Skip to content
           </a>
+          <SoftCursor />
           <Navbar />
           {children}
+          <CommandPalette />
         </ThemeProvider>
       </body>
     </html>
