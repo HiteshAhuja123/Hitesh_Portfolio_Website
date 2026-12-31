@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { CaseStudyLayout, StudySection } from "@/components/case-study/CaseStudyLayout";
+import {
+  CaseStudyLayout,
+  StudyList,
+  StudySection,
+} from "@/components/case-study/CaseStudyLayout";
 
 export const metadata: Metadata = {
   title: "Home Insurance Platform",
@@ -9,50 +13,55 @@ export const metadata: Metadata = {
 
 export default function HomeInsuranceCaseStudyPage() {
   return (
-    <CaseStudyLayout title="Home Insurance Platform">
-
+    <CaseStudyLayout
+      slug="home-insurance"
+      category="Selected Work · 04"
+      title="Home Insurance Platform"
+      subtitle="Self-service digital home-insurance purchase journey taking customers from property details and coverage customisation through policy issuance."
+      role="Frontend Engineer"
+      timeline="ICICI Lombard"
+      stack={["Angular", "TypeScript", "RxJS"]}
+      artwork="home"
+    >
       <StudySection label="Overview">
         <p>
-          A digital home-insurance platform at ICICI Lombard that takes a customer from property details
-          to an issued policy online — quote generation, coverage customisation, add-on selection, KYC,
-          payment and policy issuance. I worked primarily on the Angular frontend and its integration
-          with the backend APIs.
+          A digital home-insurance platform at ICICI Lombard that takes a customer from property
+          details to an issued policy online — quote generation, coverage customisation, add-on
+          selection, KYC, payment and policy issuance. I worked primarily on the Angular frontend
+          and its integration with backend APIs.
         </p>
       </StudySection>
 
-      <StudySection label="Problem / Context">
+      <StudySection label="Problem & Context">
         <p>
           Home insurance traditionally meant paperwork, agent back-and-forth and opaque pricing. The
-          platform needed to make the full purchase self-service while keeping compliance
-          and premium accuracy intact.
+          platform needed to make the full purchase self-service while keeping compliance and
+          premium accuracy intact.
         </p>
       </StudySection>
 
       <StudySection label="My Contribution">
-        <ul className="list-disc space-y-2 pl-5 marker:text-zinc-500">
-          <li>Built parts of the Angular purchase flow — reactive forms, step navigation and RxJS-driven state</li>
-          <li>Integrated premium calculation and add-on selection with backend services</li>
-          <li>Worked on KYC, payment and policy issuance flows on the client</li>
-          <li>Delivered around 7–8 business-driven change requests across insurance products, mostly frontend work</li>
-        </ul>
-        <p className="mt-4 text-zinc-500 text-sm">
+        <StudyList
+          items={[
+            "Built parts of the Angular purchase flow — reactive forms, step navigation and RxJS-driven state",
+            "Integrated premium calculation and add-on selection with backend services",
+            "Worked on KYC, payment and policy issuance flows on the client",
+            "Delivered around 7–8 business-driven change requests across insurance products, primarily frontend work",
+          ]}
+        />
+        <p className="mt-4 text-[13.5px] text-[var(--ink-muted)]">
           The backend services were owned by the backend team.
         </p>
       </StudySection>
 
       <StudySection label="Impact">
-        <ul className="list-disc space-y-2 pl-5 marker:text-zinc-500">
-          <li>Full quote-to-policy purchase available self-service online</li>
-          <li>~7–8 business-driven CRs shipped across insurance products</li>
-        </ul>
+        <StudyList
+          items={[
+            "Full quote-to-policy home insurance purchase available self-service online",
+            "~7–8 business-driven change requests shipped across insurance products",
+          ]}
+        />
       </StudySection>
-
-      <StudySection label="Tech Stack">
-        <p className="text-sm">
-          Angular · TypeScript · RxJS
-        </p>
-      </StudySection>
-
     </CaseStudyLayout>
   );
 }

@@ -1,30 +1,28 @@
-import type { Metadata } from "next";
-import { Archivo, DM_Sans, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Cursor from "@/components/Cursor";
 import ThemeProvider from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
 
-const archivo = Archivo({
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-archivo",
-  weight: ["500", "600", "700", "800"],
+  variable: "--font-geist-sans",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
-  weight: ["300", "400", "500"],
+  variable: "--font-geist-mono",
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono-jb",
-  weight: ["400", "500"],
-  display: "swap",
-});
+export const viewport: Viewport = {
+  themeColor: "#F5F4F8",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hitesh-portfolio-website.vercel.app"),
@@ -66,10 +64,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}>
-      <body>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className="bg-[var(--bg-canvas)] text-[var(--ink-primary)] antialiased">
         <ThemeProvider>
-          <Cursor />
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-full focus:bg-[var(--surface-ink)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
+          >
+            Skip to content
+          </a>
           <Navbar />
           {children}
         </ThemeProvider>

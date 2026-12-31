@@ -1,117 +1,179 @@
 "use client";
+
+import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { ArrowRight, Briefcase, CheckCircle2, Sparkles } from "lucide-react";
 import { freelanceProjects } from "@/lib/freelanceProjects";
-
-function Monogram({ name }: { name: string }) {
-  const initials = name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map(w => w[0])
-    .join("")
-    .toUpperCase();
-
-  return (
-    <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 10", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
-      <div style={{
-        position: "absolute", inset: 0,
-        backgroundImage: "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
-        backgroundSize: "28px 28px",
-      }} />
-      <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(48px, 8vw, 72px)", letterSpacing: "-0.03em", color: "var(--text-faint)" }}>
-        {initials}
-      </span>
-    </div>
-  );
-}
+import { Reveal, SectionHeader } from "@/components/ui/MotionPrimitives";
 
 export default function Freelance() {
   return (
-    <section id="freelance" className="section-mobile" style={{ padding: "100px 24px", maxWidth: 1100, margin: "0 auto" }}>
-      <div className="reveal section-label">Freelance Projects</div>
-      <div className="reveal reveal-delay-1" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 16, marginBottom: 48 }}>
-        <h2 style={{ fontSize: "clamp(28px, 3.5vw, 40px)", fontWeight: 700, letterSpacing: "-0.03em", margin: 0 }}>
-          Things I&apos;ve built outside the day job
-        </h2>
-        <p style={{ fontSize: 14, color: "var(--text-subtle)", maxWidth: 320, margin: 0 }}>
-          Real products for real clients — end to end, from design to deployment.
-        </p>
-      </div>
+    <section id="freelance" className="py-12 sm:py-20">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-8">
+        <div className="ink-mesh relative overflow-hidden rounded-[34px] p-6 text-[var(--ink-on-dark)] shadow-[var(--shadow-panel)] sm:rounded-[44px] sm:p-10 lg:p-12">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <Reveal>
+              <SectionHeader
+                dark
+                eyebrow="Personal & Freelance"
+                title="Built outside"
+                highlight="the day job."
+                subtitle="Independent full-stack engineering explorations alongside end-to-end digital products shipped for real business clients."
+              />
+            </Reveal>
 
-      <div className="freelance-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 28 }}>
-        {freelanceProjects.map((p, i) => {
-          const cardClassName = `freelance-card reveal reveal-delay-${(i % 3) + 1}`;
-          const cardStyle: CSSProperties = { display: "block", textDecoration: "none", color: "inherit" };
+            <Reveal delay={0.08} className="flex flex-wrap gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B8A5FF]/30 bg-[#B8A5FF]/15 px-3.5 py-1.5 text-[12px] font-medium text-[#E5DCFF]">
+                <Sparkles className="h-3.5 w-3.5 text-[#B8A5FF]" />
+                Personal Project
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF9B89]/30 bg-[#FF9B89]/15 px-3.5 py-1.5 text-[12px] font-medium text-[#FFD9D1]">
+                <Briefcase className="h-3.5 w-3.5 text-[#FF9B89]" />
+                Freelance Client Work
+              </span>
+            </Reveal>
+          </div>
 
-          const content = (
-            <>
-              <div className="freelance-preview">
-                {p.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.image} alt={p.name} style={{ width: "100%", aspectRatio: "16 / 10", objectFit: "cover", display: "block" }} loading="lazy" />
-                ) : (
-                  <Monogram name={p.name} />
-                )}
-              </div>
+          {/* 2-Column Showcase Cards */}
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {freelanceProjects.map((project, index) => {
+              const isPersonal = project.kind === "Personal Project";
+              const cardContent = (
+                <>
+                  {/* Optimized Screenshot Frame */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-white/10 bg-[#111522]">
+                    {project.image && (
+                      <Image
+                        src={project.image}
+                        alt={project.name}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 520px"
+                        quality={85}
+                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                    )}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#111522]/75 via-[#111522]/20 to-transparent" />
 
-              <div style={{ padding: "18px 2px 0", display: "flex", flexDirection: "column", gap: 10 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12 }}>
-                  <h3 style={{ fontSize: "clamp(17px, 2vw, 20px)", fontWeight: 600, letterSpacing: "-0.02em", margin: 0 }}>{p.name}</h3>
-                  <span className="meta-tag">{p.year}</span>
-                </div>
+                    {/* Top-left Kind Pill */}
+                    <div className="absolute top-3 left-3 flex items-center gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold backdrop-blur-md ${
+                          isPersonal
+                            ? "border border-[#B8A5FF]/40 bg-[#111522]/80 text-[#E5DCFF]"
+                            : "border border-[#FF9B89]/40 bg-[#111522]/80 text-[#FFD9D1]"
+                        }`}
+                      >
+                        {isPersonal ? (
+                          <Sparkles className="h-3 w-3 text-[#B8A5FF]" />
+                        ) : (
+                          <Briefcase className="h-3 w-3 text-[#FF9B89]" />
+                        )}
+                        {project.kind}
+                      </span>
+                    </div>
 
-                <div className="meta-tag" style={{ color: "var(--text-subtle)" }}>{p.client}</div>
-
-                <p style={{ fontSize: 13.5, color: "var(--text-muted)", lineHeight: 1.7, margin: "2px 0 0" }}>{p.description}</p>
-
-                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 10, marginTop: 8, paddingTop: 12, borderTop: "1px solid var(--border)" }}>
-                  <span className="meta-tag">{p.technologies.join(" · ")}</span>
-                  {p.caseStudyHref && (
-                    <span className="freelance-card-arrow" style={{ fontSize: 12, fontFamily: "var(--font-display)", fontWeight: 600, color: "var(--accent)", whiteSpace: "nowrap", transition: "transform 0.3s cubic-bezier(0.16,1,0.3,1)" }}>
-                      Details →
+                    <span className="absolute top-3 right-3 rounded-full border border-white/15 bg-[#111522]/75 px-2.5 py-1 font-mono text-[11px] font-medium text-[#DCE8FF] backdrop-blur-md">
+                      {project.year}
                     </span>
+                  </div>
+
+                  {/* Body */}
+                  <div className="flex flex-1 flex-col justify-between px-1 pt-5 pb-1 sm:px-2">
+                    <div>
+                      <div className="font-mono text-[11.5px] text-[#A6AEC7]">
+                        {project.client}
+                      </div>
+                      <h3 className="mt-1.5 text-[21px] font-semibold leading-[1.25] tracking-[-0.025em] text-white transition-colors group-hover:text-[#DCE8FF] sm:text-[23px]">
+                        {project.name}
+                      </h3>
+
+                      <p className="mt-2.5 text-[14px] leading-[1.7] text-[#B4BCD4]">
+                        {project.description}
+                      </p>
+
+                      {/* Key Highlights */}
+                      <ul className="mt-4 space-y-2">
+                        {project.highlights.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2 text-[13px] text-[#DCE8FF]/90"
+                          >
+                            <CheckCircle2
+                              className={`mt-0.5 h-4 w-4 shrink-0 ${
+                                isPersonal ? "text-[#B8A5FF]" : "text-[#FF9B89]"
+                              }`}
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Footer */}
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 font-mono text-[11px] font-medium text-[#DCE8FF]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      {project.caseStudyHref && (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#111522] transition-all duration-300 group-hover:bg-[#DCE8FF]">
+                          Case study
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </>
+              );
+
+              return (
+                <Reveal key={project.name} delay={0.08 * index} className="h-full">
+                  {project.caseStudyHref ? (
+                    <Link
+                      href={project.caseStudyHref}
+                      className="card-dark group flex h-full flex-col rounded-[32px] p-4 transition-transform duration-300 hover:-translate-y-1 sm:p-5"
+                    >
+                      {cardContent}
+                    </Link>
+                  ) : (
+                    <div className="card-dark group flex h-full flex-col rounded-[32px] p-4 sm:p-5">
+                      {cardContent}
+                    </div>
                   )}
+                </Reveal>
+              );
+            })}
+          </div>
+
+          {/* Collaborative CTA Strip */}
+          <Reveal delay={0.14} className="mt-6">
+            <a
+              href="#contact"
+              className="group flex flex-col items-start justify-between gap-4 rounded-[26px] border border-white/12 bg-white/[0.05] p-6 backdrop-blur-md transition-all duration-300 hover:border-[#7185FF]/45 hover:bg-white/[0.08] sm:flex-row sm:items-center sm:px-8"
+            >
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#B8A5FF]">
+                  Freelance &amp; Collaborations
+                </div>
+                <div className="mt-1 text-[18px] font-semibold tracking-[-0.02em] text-white sm:text-[20px]">
+                  Have a product idea or business site in mind?{" "}
+                  <span className="text-[#FF9B89]">Let&apos;s build it.</span>
                 </div>
               </div>
-            </>
-          );
-
-          if (p.caseStudyHref) {
-            return (
-              <Link key={p.name} href={p.caseStudyHref} className={cardClassName} style={cardStyle}>
-                {content}
-              </Link>
-            );
-          }
-
-          return (
-            <div key={p.name} className={cardClassName} style={cardStyle}>
-              {content}
-            </div>
-          );
-        })}
-
-        {/* CTA tile */}
-        <a
-          href="#contact"
-          className="freelance-card reveal reveal-delay-3"
-          style={{
-            display: "flex", flexDirection: "column", justifyContent: "center", gap: 10,
-            minHeight: 220,
-            border: "1px solid var(--border)",
-            padding: "32px 28px",
-            textDecoration: "none", color: "inherit",
-          }}
-        >
-          <span className="meta-tag">{"// let's work together"}</span>
-          <span style={{ fontSize: "clamp(19px, 2.2vw, 23px)", fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.3 }}>
-            Have something in mind? <span className="accent-text">Let&apos;s build it.</span>
-          </span>
-          <span className="link-underline" style={{ fontSize: 13, marginTop: 6, alignSelf: "flex-start" }}>
-            Get in touch →
-          </span>
-        </a>
+              <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#7185FF] px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-[var(--shadow-pill-blue)] transition-all duration-300 group-hover:bg-[#8798FF]">
+                Start a conversation
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </span>
+            </a>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

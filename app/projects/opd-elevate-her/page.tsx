@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { CaseStudyLayout, StudySection } from "@/components/case-study/CaseStudyLayout";
+import {
+  CaseStudyLayout,
+  StudyList,
+  StudySection,
+} from "@/components/case-study/CaseStudyLayout";
 
 export const metadata: Metadata = {
   title: "OPD & Elevate Her Healthcare Marketplace",
@@ -9,34 +13,40 @@ export const metadata: Metadata = {
 
 export default function OpdElevateHerCaseStudyPage() {
   return (
-    <CaseStudyLayout title="OPD & Elevate Her Healthcare Marketplace">
-
+    <CaseStudyLayout
+      slug="opd-elevate-her"
+      category="Selected Work · 02"
+      title="Healthcare OPD & Elevate Her Marketplace"
+      subtitle="A healthcare marketplace within an insurance ecosystem spanning multiple OPD service verticals and a dedicated women's-health experience."
+      role="Frontend / Full-Stack Product Engineer"
+      timeline="ICICI Lombard"
+      stack={["Next.js", "React", "TypeScript"]}
+      artwork="opd"
+    >
       <StudySection label="Overview">
         <p>
-          A healthcare marketplace within an insurance ecosystem, offering OPD and healthcare services
-          across multiple verticals, along with a dedicated women&apos;s-health section.
+          A healthcare marketplace within an insurance ecosystem, offering OPD and healthcare
+          services across multiple verticals, along with Elevate Her — a dedicated
+          women&apos;s-health section.
         </p>
-        <p className="mt-4 text-zinc-500">
+        <p className="mt-4 text-[var(--ink-muted)]">
           I contributed as a frontend / full-stack product engineer.
         </p>
       </StudySection>
 
       <StudySection label="My Contribution">
-        <ul className="list-disc space-y-2 pl-5 marker:text-zinc-500">
-          <li>Built marketplace UI and user flows across multiple service verticals</li>
-          <li>Worked on client-side state management and integration with backend services</li>
-          <li>Contributed to real-time features, analytics and performance optimisation</li>
-          <li>Collaborated with cross-functional teams on delivery and deployment</li>
-        </ul>
-        <p className="mt-4 text-zinc-500 text-sm">
-          Details are intentionally kept high-level due to confidentiality.
-        </p>
+        <StudyList
+          items={[
+            "Built marketplace UI and user flows across multiple service verticals",
+            "Worked on client-side state management and integration with backend services",
+            "Contributed to real-time features, analytics and performance optimisation",
+            "Collaborated with cross-functional teams on delivery and deployment",
+          ]}
+        />
+        <div className="mt-5 rounded-[18px] border border-[#DCE8FF] bg-[#EEF4FF]/65 px-4 py-3 text-[13.5px] text-[var(--ink-secondary)]">
+          Details for this project are intentionally kept high-level due to confidentiality.
+        </div>
       </StudySection>
-
-      <StudySection label="Tech Stack">
-        <p className="text-sm">Next.js · React · TypeScript</p>
-      </StudySection>
-
     </CaseStudyLayout>
   );
 }

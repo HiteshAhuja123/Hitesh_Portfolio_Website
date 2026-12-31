@@ -1,4 +1,3 @@
-import ScrollReveal from "@/components/ScrollReveal";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
@@ -9,17 +8,14 @@ import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <>
-      <ScrollReveal />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Freelance />
-        <Experience />
-        <Contact />
-      </main>
-    </>
+    <main id="main-content" className="relative">
+      <Hero />
+      <About />
+      <Skills />
+      <Projects />
+      <Freelance />
+      <Experience />
+      <Contact />
+    </main>
   );
 }
