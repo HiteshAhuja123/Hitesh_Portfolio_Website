@@ -55,19 +55,14 @@ export function AnimatedCounter({
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
   const prefersReduced = useReducedMotion();
-  const [display, setDisplay] = useState(
-    prefersReduced ? value.toFixed(decimals) : (0).toFixed(decimals)
-  );
+  const finalLabel = `${value.toFixed(decimals)}${suffix}`;
+  const [display, setDisplay] = useState(value.toFixed(decimals));
 
   useEffect(() => {
-    if (prefersReduced) {
-      setDisplay(value.toFixed(decimals));
-      return;
-    }
-    if (!inView) return;
+    if (prefersReduced || !inView) return;
 
     const controls = animate(0, value, {
-      duration: 1.15,
+      duration: 1.05,
       ease: EASE_EDITORIAL,
       onUpdate(latest) {
         setDisplay(latest.toFixed(decimals));
@@ -78,9 +73,11 @@ export function AnimatedCounter({
   }, [inView, value, decimals, prefersReduced]);
 
   return (
-    <span ref={ref} className="tabular-nums">
-      {display}
-      {suffix}
+    <span ref={ref} aria-label={finalLabel} className="tabular-nums">
+      <span aria-hidden="true">
+        {display}
+        {suffix}
+      </span>
     </span>
   );
 }

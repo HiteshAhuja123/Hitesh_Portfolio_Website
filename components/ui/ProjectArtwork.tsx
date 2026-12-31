@@ -144,7 +144,7 @@ export function ProjectArtwork({
                 <div className={`flex h-7 w-7 items-center justify-center rounded-[10px] ${bg} ${color}`}>
                   <Icon className="h-3.5 w-3.5" />
                 </div>
-                <span className="mt-2.5 text-[10px] font-medium text-[var(--ink-secondary)]">
+                <span className="mt-2.5 truncate text-[10px] font-medium text-[var(--ink-secondary)]">
                   {label}
                 </span>
               </div>
@@ -175,15 +175,15 @@ export function ProjectArtwork({
       >
         <div className="pointer-events-none absolute -right-6 -bottom-10 h-36 w-36 rounded-full bg-[#7185FF]/30 blur-2xl" />
 
-        <div className="relative flex h-full items-center justify-between gap-3">
+        <div className="relative flex h-full items-center justify-between gap-2.5 sm:gap-3">
           {/* Sleek Mobile Flow Card */}
-          <div className="flex h-full flex-1 flex-col justify-between rounded-[20px] border border-white/95 bg-white/90 p-3.5 shadow-sm backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-0.5">
+          <div className="flex h-full min-w-0 flex-1 flex-col justify-between rounded-[20px] border border-white/95 bg-white/90 p-3 shadow-sm backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-0.5 sm:p-3.5">
             <div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-1">
                 <span className="font-mono text-[10px] font-semibold text-[var(--accent-blue-ink)]">
                   STEP 4 / 6
                 </span>
-                <span className="text-[10px] font-medium text-[var(--ink-muted)]">
+                <span className="truncate text-[10px] font-medium text-[var(--ink-muted)]">
                   Mobile-First
                 </span>
               </div>
@@ -203,23 +203,23 @@ export function ProjectArtwork({
             <div className="space-y-1.5">
               <div className="h-2 w-24 rounded-full bg-[#111522]/80" />
               <div className="grid grid-cols-2 gap-1.5 pt-1">
-                <div className="rounded-[10px] bg-[#EEF4FF] px-2 py-1.5 text-[10px] font-medium text-[var(--accent-blue-ink)] ring-1 ring-[#7185FF]/25">
-                  Destination
+                <div className="truncate rounded-[10px] bg-[#EEF4FF] px-2 py-1.5 text-[10px] font-medium text-[var(--accent-blue-ink)] ring-1 ring-[#7185FF]/25">
+                  Region
                 </div>
-                <div className="rounded-[10px] bg-[#F5F4F8] px-2 py-1.5 text-[10px] font-medium text-[var(--ink-muted)]">
+                <div className="truncate rounded-[10px] bg-[#F5F4F8] px-2 py-1.5 text-[10px] font-medium text-[var(--ink-muted)]">
                   Dates
                 </div>
               </div>
             </div>
 
             <div className="flex items-center justify-between rounded-[12px] bg-[#111522] px-3 py-1.5 text-[10px] font-semibold text-white">
-              <span>Quick Quote</span>
-              <Zap className="h-3 w-3 text-[#FF9B89]" />
+              <span className="truncate">Quick Quote</span>
+              <Zap className="h-3 w-3 shrink-0 text-[#FF9B89]" />
             </div>
           </div>
 
           {/* Floating Speed & Scale Tiles */}
-          <div className="flex w-[38%] flex-col gap-2.5">
+          <div className="flex w-[40%] shrink-0 flex-col gap-2.5 sm:w-[38%]">
             <div className="rounded-[18px] border border-white/90 bg-white/88 p-3 shadow-xs backdrop-blur-md">
               <div className="flex items-center gap-1.5 text-[10px] font-medium text-[var(--ink-muted)]">
                 <Gauge className="h-3.5 w-3.5 text-[var(--accent-blue-ink)]" />

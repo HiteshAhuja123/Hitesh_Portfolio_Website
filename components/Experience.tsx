@@ -1,13 +1,14 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Briefcase, Calendar, GraduationCap, MapPin } from "lucide-react";
 import { EDUCATION, EXPERIENCE_ROLES } from "@/lib/portfolioData";
 import { Reveal, SectionHeader } from "@/components/ui/MotionPrimitives";
 
 export default function Experience() {
   const timelineRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: timelineRef,
     offset: ["start 80%", "end 60%"],
@@ -36,7 +37,7 @@ export default function Experience() {
               {/* Scroll-linked luminous progress fill */}
               <motion.div
                 aria-hidden="true"
-                style={{ scaleY: lineScaleY, originY: 0 }}
+                style={{ scaleY: prefersReduced ? 1 : lineScaleY, originY: 0 }}
                 className="absolute top-3 bottom-3 left-[7px] w-[2px] rounded-full bg-gradient-to-b from-[#495EEB] via-[#7185FF] to-[#B8A5FF] sm:left-[11px]"
               />
 
